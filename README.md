@@ -122,7 +122,10 @@ Mẫu phản hồi `GET /api/contracts/1`:
   "customerName": "Công ty Minh Phát",
   "startDate": "2026-10-01",
   "endDate": "2027-09-30",
-  "status": "Draft"
+  "serviceTerms": null,
+  "status": "Draft",
+  "submittedAt": null,
+  "attachments": []
 }
 ```
 
@@ -135,6 +138,29 @@ Mẫu lỗi `GET /api/contracts/999` (`application/problem+json`):
   "detail": "Không tìm thấy hợp đồng có Id = 999.",
   "instance": "/api/contracts/999"
 }
+```
+
+### Tuần 06 — CRUD và gửi hợp đồng trình duyệt (US03)
+
+| Method | URL | Mô tả |
+|---|---|---|
+| GET/POST | `/api/customers` | Danh sách / tạo khách hàng |
+| GET/PUT | `/api/customers/{id}` | Xem / sửa khách hàng |
+| GET/POST | `/api/contracts` | Danh sách / tạo hợp đồng (luôn Draft) |
+| GET/PUT | `/api/contracts/{id}` | Xem / sửa hợp đồng (CTR-01) |
+| POST | `/api/contracts/{id}/attachments` | Thêm tệp/hạng mục nội dung (CTR-01) |
+| POST | `/api/contracts/{id}/submit` | **US03** — gửi trình duyệt (CTR-02, CTR-03), header `X-User-Role: Sales`, `Idempotency-Key` tuỳ chọn |
+| POST | `/api/contracts/{id}/approve` | *Mô phỏng* người duyệt (minh hoạ CTR-03), header `X-User-Role: Approver` |
+| GET/POST | `/api/price-lists` | Danh sách / tạo bảng giá |
+| GET | `/api/price-lists/{id}` | Xem bảng giá kèm dòng giá |
+| GET/POST | `/api/price-lists/{id}/items` | Xem / thêm dòng giá |
+
+Request/response mẫu, bảng đối chiếu US03/CTR-01..03 với code, giả định CTR-02 và cách mô phỏng approval: **[docs/week06.md](docs/week06.md)**.
+
+Chạy nhanh luồng demo tuần 06 (PowerShell, API đang chạy):
+
+```powershell
+./docs/demo-week06.ps1
 ```
 
 ## 5. Xem dữ liệu trong PostgreSQL
