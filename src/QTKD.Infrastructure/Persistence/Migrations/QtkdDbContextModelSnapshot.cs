@@ -22,6 +22,53 @@ namespace QTKD.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("QTKD.Domain.Entities.ApprovalRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int>("ContractId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("DecidedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DecisionComment")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("IdempotencyKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("SubmittedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_ApprovalRequests_Contract_Pending")
+                        .HasFilter("\"Status\" = 'Pending'");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique();
+
+                    b.ToTable("ApprovalRequests", (string)null);
+                });
+
             modelBuilder.Entity("QTKD.Domain.Entities.Contract", b =>
                 {
                     b.Property<int>("Id")
@@ -42,6 +89,10 @@ namespace QTKD.Infrastructure.Persistence.Migrations
                     b.Property<DateOnly>("EndDate")
                         .HasColumnType("date");
 
+                    b.Property<string>("ServiceTerms")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)");
+
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("date");
 
@@ -49,6 +100,15 @@ namespace QTKD.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
+
+                    b.Property<DateTime?>("SubmittedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
                     b.HasKey("Id");
 
@@ -70,8 +130,40 @@ namespace QTKD.Infrastructure.Persistence.Migrations
                             CustomerId = 1,
                             EndDate = new DateOnly(2027, 9, 30),
                             StartDate = new DateOnly(2026, 10, 1),
-                            Status = "Draft"
+                            Status = "Draft",
+                            Version = 0u
                         });
+                });
+
+            modelBuilder.Entity("QTKD.Domain.Entities.ContractAttachment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ContractId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractId");
+
+                    b.ToTable("ContractAttachments", (string)null);
                 });
 
             modelBuilder.Entity("QTKD.Domain.Entities.Customer", b =>
@@ -183,6 +275,17 @@ namespace QTKD.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("QTKD.Domain.Entities.ApprovalRequest", b =>
+                {
+                    b.HasOne("QTKD.Domain.Entities.Contract", "Contract")
+                        .WithMany("ApprovalRequests")
+                        .HasForeignKey("ContractId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Contract");
+                });
+
             modelBuilder.Entity("QTKD.Domain.Entities.Contract", b =>
                 {
                     b.HasOne("QTKD.Domain.Entities.Customer", "Customer")
@@ -194,6 +297,17 @@ namespace QTKD.Infrastructure.Persistence.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("QTKD.Domain.Entities.ContractAttachment", b =>
+                {
+                    b.HasOne("QTKD.Domain.Entities.Contract", "Contract")
+                        .WithMany("Attachments")
+                        .HasForeignKey("ContractId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Contract");
+                });
+
             modelBuilder.Entity("QTKD.Domain.Entities.PriceItem", b =>
                 {
                     b.HasOne("QTKD.Domain.Entities.PriceList", "PriceList")
@@ -203,6 +317,13 @@ namespace QTKD.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("PriceList");
+                });
+
+            modelBuilder.Entity("QTKD.Domain.Entities.Contract", b =>
+                {
+                    b.Navigation("ApprovalRequests");
+
+                    b.Navigation("Attachments");
                 });
 
             modelBuilder.Entity("QTKD.Domain.Entities.Customer", b =>
