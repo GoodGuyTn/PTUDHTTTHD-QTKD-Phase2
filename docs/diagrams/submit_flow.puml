@@ -1,0 +1,52 @@
+@startuml submit_flow
+' US03 — POST /api/contracts/{id}/submit (tuần 06)
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 12
+autonumber
+
+actor "Sales Staff\n(Postman)" as C
+participant "ContractsController\n(QTKD.Api)" as Ctl #E8F1FF
+participant "ContractService\n(QTKD.Application)" as S #EAF7EA
+participant "Contract\n(QTKD.Domain)" as D #F3EAFB
+participant "ContractRepository\n+ UnitOfWork" as R #FFF4E5
+database "PostgreSQL" as Db
+
+C -> Ctl : POST /api/contracts/{id}/submit\nX-User-Role, Idempotency-Key
+Ctl -> S : SubmitAsync(id, comment, role, key)
+
+alt role ≠ Sales
+  S --> C : 403 Forbidden (AC01)
+end
+
+opt có Idempotency-Key đã dùng
+  S -> R : GetApprovalByIdempotencyKeyAsync(key)
+  R -> Db : SELECT ApprovalRequests
+  S --> C : 200 kết quả lần đầu (cùng approvalId, AC05)
+end
+
+S -> R : GetByIdAsync(id)
+R -> Db : SELECT Contract + Customer\n+ Attachments + ApprovalRequests
+S -> D : Submit(today, now, comment, key)
+
+alt Status ≠ Draft
+  D --> C : 409 Conflict, ruleCode US03-AC02
+else CTR-02 chưa đạt
+  D --> C : 400 + errors (AC03), không lưu gì
+else hợp lệ
+  D -> D : tạo ApprovalRequest (Pending)\nStatus = PendingApproval (CTR-03)
+  S -> R : SaveChangesAsync()
+  R -> Db : UPDATE Contracts WHERE xmin = ?\nINSERT ApprovalRequests (1 transaction)
+  alt request khác vừa submit cùng hợp đồng
+    Db --> R : xmin đổi / trùng unique index
+    R --> C : 409 Conflict (AC05)
+  else
+    Db --> R : OK
+    S --> Ctl : SubmitContractResponse
+    Ctl --> C : 200 { contractId, status: PendingApproval, approvalId }
+  end
+end
+note over Ctl, S : Mọi exception được ExceptionMiddleware đổi thành ProblemDetails
+@enduml

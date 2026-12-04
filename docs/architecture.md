@@ -16,7 +16,7 @@ Nguồn: [diagrams/architecture_components.puml](diagrams/architecture_component
 
 | Project | Trách nhiệm | Tham chiếu |
 |---|---|---|
-| `QTKD.Domain` | Entity và enum trạng thái — trung tâm, không phụ thuộc framework nào | — |
+| `QTKD.Domain` | Entity, enum trạng thái và quy tắc CTR-01..03 (trong `Contract`) — trung tâm, không phụ thuộc framework nào | — |
 | `QTKD.Application` | Nghiệp vụ (Service), DTO trả cho client, **interface** Repository, exception nghiệp vụ | Domain |
 | `QTKD.Infrastructure` | Truy cập dữ liệu: `QtkdDbContext`, cấu hình bảng, seed, migration, **cài đặt** Repository bằng EF Core | Application, Domain |
 | `QTKD.Api` | Nhận HTTP, gọi Service, chuyển exception thành mã lỗi HTTP; ghép các tầng trong `Program.cs` | Application, Infrastructure |
@@ -29,8 +29,14 @@ Nguồn: [diagrams/architecture_request_flow.puml](diagrams/architecture_request
 
 ![Luồng xử lý GET /api/contracts/{id}](architecture_request_flow.png)
 
-## Mô hình dữ liệu (tuần 05)
+## Luồng gửi hợp đồng trình duyệt (US03, tuần 06)
+
+Nguồn: [diagrams/submit_flow.puml](diagrams/submit_flow.puml)
+
+![Luồng POST /api/contracts/{id}/submit](submit_flow.png)
+
+## Mô hình dữ liệu (sau tuần 06)
 
 Nguồn: [diagrams/architecture_erd.puml](diagrams/architecture_erd.puml)
 
-![Mô hình dữ liệu tuần 05](architecture_erd.png)
+![Mô hình dữ liệu sau tuần 06](architecture_erd.png)

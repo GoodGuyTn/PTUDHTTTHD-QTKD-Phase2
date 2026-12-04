@@ -1,5 +1,5 @@
 @startuml architecture_erd
-' Mô hình dữ liệu tuần 05 (bảng PostgreSQL do migration InitialCreate tạo)
+' Mô hình dữ liệu sau tuần 06 (migration InitialCreate + ContractSubmission)
 !pragma layout smetana
 skinparam defaultFontName "Segoe UI"
 skinparam defaultFontSize 13
@@ -23,6 +23,30 @@ entity "Contracts" as Contracts #E8F1FF {
   * StartDate : date
   * EndDate : date  // CHECK EndDate >= StartDate
   * Status : varchar(30)  // Draft | PendingApproval | ...
+  ServiceTerms : varchar(4000)
+  SubmittedAt : timestamptz
+  xmin : xid  // concurrency token (cột hệ thống)
+}
+
+entity "ContractAttachments" as Attachments #E8F1FF {
+  * **Id** : int <<PK>>
+  --
+  * ContractId : int <<FK>>
+  * FileName : varchar(255)
+  * DocumentType : varchar(50)
+  * UploadedAt : timestamptz
+}
+
+entity "ApprovalRequests" as Approvals #FFEFEF {
+  * **Id** : int <<PK>>
+  --
+  * ContractId : int <<FK>>  // UNIQUE khi Status = 'Pending'
+  * Status : varchar(20)  // Pending | Approved
+  IdempotencyKey : varchar(100) <<UNIQUE>>
+  Comment : varchar(1000)
+  * SubmittedAt : timestamptz
+  DecidedAt : timestamptz
+  DecisionComment : varchar(1000)
 }
 
 entity "PriceLists" as PriceLists #FFF4E5 {
@@ -40,5 +64,7 @@ entity "PriceItems" as PriceItems #EAF7EA {
 }
 
 Customers ||--o{ Contracts : có
+Contracts ||--o{ Attachments : đính kèm
+Contracts ||--o{ Approvals : gửi duyệt
 PriceLists ||--|{ PriceItems : gồm
 @enduml

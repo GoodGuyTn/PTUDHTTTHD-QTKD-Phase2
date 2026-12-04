@@ -1,5 +1,5 @@
 @startuml architecture_components
-' Sơ đồ thành phần solution QTKD (tuần 05)
+' Sơ đồ thành phần solution QTKD (cập nhật tuần 06)
 !pragma layout smetana
 skinparam defaultFontName "Segoe UI"
 skinparam defaultFontSize 13
@@ -19,10 +19,10 @@ left to right direction
 actor "Client\n(Postman / Swagger UI)" as Client
 
 package "QTKD.slnx" {
-  component "**QTKD.Api**\n--\nControllers\nExceptionMiddleware\nProgram.cs (đăng ký DI)" as Api #E8F1FF
-  component "**QTKD.Application**\n--\nServices (nghiệp vụ)\nDTOs\nInterface Repository\nExceptions" as App #EAF7EA
-  component "**QTKD.Infrastructure**\n--\nQtkdDbContext\nEF Configurations + Seed\nMigrations\nRepositories" as Infra #FFF4E5
-  component "**QTKD.Domain**\n--\nCustomer, Contract\nPriceList, PriceItem\nContractStatus, CustomerStatus" as Domain #F3EAFB
+  component "**QTKD.Api**\n--\nCustomers / Contracts / PriceLists\nControllers\nExceptionMiddleware\nProgram.cs (đăng ký DI)" as Api #E8F1FF
+  component "**QTKD.Application**\n--\nServices (nghiệp vụ, US03)\nDTOs\nInterface Repository, IUnitOfWork\nExceptions" as App #EAF7EA
+  component "**QTKD.Infrastructure**\n--\nQtkdDbContext\nEF Configurations + Seed\nMigrations\nRepositories, UnitOfWork" as Infra #FFF4E5
+  component "**QTKD.Domain**\n--\nCustomer, Contract (CTR-01..03)\nContractAttachment, ApprovalRequest\nPriceList, PriceItem\nEnums, Domain exceptions" as Domain #F3EAFB
 }
 
 database "PostgreSQL 16\n(Docker, cổng 5433)" as DB
