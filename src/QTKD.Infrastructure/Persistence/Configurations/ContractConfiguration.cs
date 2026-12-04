@@ -15,9 +15,14 @@ public class ContractConfiguration : IEntityTypeConfiguration<Contract>
 
         builder.HasKey(c => c.Id);
         builder.Property(c => c.Id).HasIdentityOptions(startValue: 100);   // Seed dùng Id = 1
-        builder.Property(c => c.ContractNo).IsRequired().HasMaxLength(50);
+        builder.Property(c => c.ContractNo).IsRequired().HasMaxLength(Contract.ContractNoMaxLength);
         builder.HasIndex(c => c.ContractNo).IsUnique();   // Số hợp đồng không trùng
         builder.Property(c => c.Status).HasConversion<string>().HasMaxLength(30);
+        builder.Property(c => c.ServiceTerms).HasMaxLength(Contract.ServiceTermsMaxLength);
+
+        // uint + IsRowVersion → Npgsql dùng cột hệ thống "xmin" làm concurrency token
+        // (không thêm cột mới; PostgreSQL tự đổi xmin mỗi khi dòng bị UPDATE).
+        builder.Property(c => c.Version).IsRowVersion();
 
         // Mỗi hợp đồng thuộc một khách hàng; không cho xoá khách hàng đang có hợp đồng.
         builder.HasOne(c => c.Customer)

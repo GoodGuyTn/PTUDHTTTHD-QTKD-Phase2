@@ -8,6 +8,8 @@ public class QtkdDbContext(DbContextOptions<QtkdDbContext> options) : DbContext(
 {
     public DbSet<Customer> Customers => Set<Customer>();
     public DbSet<Contract> Contracts => Set<Contract>();
+    public DbSet<ContractAttachment> ContractAttachments => Set<ContractAttachment>();
+    public DbSet<ApprovalRequest> ApprovalRequests => Set<ApprovalRequest>();
     public DbSet<PriceList> PriceLists => Set<PriceList>();
     public DbSet<PriceItem> PriceItems => Set<PriceItem>();
 
