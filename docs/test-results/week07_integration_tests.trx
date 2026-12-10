@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="575f4436-6c90-4685-9273-a588e5a8afdb" name="student@dev-machine 2026-12-10 15:23:49" runUser="student" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T15:23:49.9476582+07:00" queuing="2026-12-10T15:23:49.9476587+07:00" start="2026-12-10T15:23:41.7720666+07:00" finish="2026-12-10T15:23:50.9367597+07:00" />
+  <TestSettings name="default" id="833f0af2-4945-4b3c-97fc-54eeb1af2839">
+    <Deployment runDeploymentRoot="student_dev-machine_2026-12-10_15_23_49" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="3ab10416-331a-46ee-bde4-3d57b5f5c6c5" testId="70ef43e7-21cb-38e3-4835-9f29f1985750" testName="QTKD.IntegrationTests.ContractApiTests.Hop_dong_seed_HD_2026_018_doc_duoc_qua_API" computerName="dev-machine" duration="00:00:00.0097873" startTime="2026-12-10T15:23:50.0798033+07:00" endTime="2026-12-10T15:23:50.0897871+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ab10416-331a-46ee-bde4-3d57b5f5c6c5" />
+    <UnitTestResult executionId="f9f10207-3692-4772-85ab-d1f579f73799" testId="5acdc5c6-ad90-a8da-14aa-d57977beeefd" testName="QTKD.IntegrationTests.CustomerApiTests.Xem_Customer_khong_ton_tai_thi_404" computerName="dev-machine" duration="00:00:00.0183878" startTime="2026-12-10T15:23:49.4978538+07:00" endTime="2026-12-10T15:23:49.5167687+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9f10207-3692-4772-85ab-d1f579f73799" />
+    <UnitTestResult executionId="dd822c4b-3493-4604-a012-051f351e680e" testId="d686d328-1b13-d8f6-2a0e-29fb5ce0154b" testName="QTKD.IntegrationTests.ContractApiTests.TC08b_Submit_dong_thoi_khong_co_key_chi_1_thanh_cong" computerName="dev-machine" duration="00:00:00.0577422" startTime="2026-12-10T15:23:50.0900569+07:00" endTime="2026-12-10T15:23:50.1480907+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dd822c4b-3493-4604-a012-051f351e680e" />
+    <UnitTestResult executionId="bc245c17-9d8b-4e24-883b-f64b4b718cd8" testId="0a3c05fd-78fe-615c-04d5-04dfef572c93" testName="QTKD.IntegrationTests.CustomerApiTests.TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu(json: &quot;{\&quot;name\&quot;: \&quot;   \&quot;}&quot;)" computerName="dev-machine" duration="00:00:00.0386531" startTime="2026-12-10T15:23:49.4441022+07:00" endTime="2026-12-10T15:23:49.4828393+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc245c17-9d8b-4e24-883b-f64b4b718cd8" />
+    <UnitTestResult executionId="12f9bfd8-585c-4dbd-88af-28b3c873d5d3" testId="1cf0b7f7-46a6-78f4-f9ff-405cdc474e2a" testName="QTKD.IntegrationTests.CustomerApiTests.TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu(json: &quot;{}&quot;)" computerName="dev-machine" duration="00:00:00.0068448" startTime="2026-12-10T15:23:49.4830750+07:00" endTime="2026-12-10T15:23:49.4902491+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12f9bfd8-585c-4dbd-88af-28b3c873d5d3" />
+    <UnitTestResult executionId="2731bb04-a0fd-4249-a9f3-7bc4c5a8e565" testId="5519257e-5e4a-0b33-debb-1c676a71dc02" testName="QTKD.IntegrationTests.ContractApiTests.TC07_Chuyen_Draft_thang_Approved_bi_tu_choi" computerName="dev-machine" duration="00:00:00.0716335" startTime="2026-12-10T15:23:50.3436181+07:00" endTime="2026-12-10T15:23:50.4156177+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2731bb04-a0fd-4249-a9f3-7bc4c5a8e565" />
+    <UnitTestResult executionId="e550bbac-225b-4e29-9541-db968e61ebef" testId="b484daf9-f01d-6ff6-d34c-91c7daf67b3d" testName="QTKD.IntegrationTests.ContractApiTests.TC05_Submit_thieu_dieu_kien_CTR02_thi_400_va_van_Draft" computerName="dev-machine" duration="00:00:00.0430447" startTime="2026-12-10T15:23:49.9314385+07:00" endTime="2026-12-10T15:23:49.9674686+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e550bbac-225b-4e29-9541-db968e61ebef" />
+    <UnitTestResult executionId="224f16fa-6139-4ebe-9404-0ed2ed31140b" testId="34d2b6e2-badc-a3ef-a981-eac32749f35b" testName="QTKD.IntegrationTests.ContractApiTests.TC06_Submit_hop_le_thi_200_PendingApproval_va_tao_dung_1_ApprovalRequest" computerName="dev-machine" duration="00:00:00.1114233" startTime="2026-12-10T15:23:49.9677885+07:00" endTime="2026-12-10T15:23:50.0794967+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="224f16fa-6139-4ebe-9404-0ed2ed31140b" />
+    <UnitTestResult executionId="10dd375f-4c19-4fb0-921c-795c08fd0c21" testId="72b5269f-7e73-14ad-c992-56a240450369" testName="QTKD.IntegrationTests.ContractApiTests.TC08a_Submit_lap_tuan_tu_khong_tao_them_ApprovalRequest" computerName="dev-machine" duration="00:00:00.0685555" startTime="2026-12-10T15:23:50.2266993+07:00" endTime="2026-12-10T15:23:50.2954413+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="10dd375f-4c19-4fb0-921c-795c08fd0c21" />
+    <UnitTestResult executionId="f38baad1-03cb-4c80-a352-3223ac624374" testId="78086927-d421-0b5a-a751-4f358cbac37a" testName="QTKD.IntegrationTests.ContractApiTests.TC08c_Submit_dong_thoi_cung_IdempotencyKey_deu_nhan_cung_ket_qua" computerName="dev-machine" duration="00:00:00.3601235" startTime="2026-12-10T15:23:49.5632175+07:00" endTime="2026-12-10T15:23:49.9237840+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f38baad1-03cb-4c80-a352-3223ac624374" />
+    <UnitTestResult executionId="5dc6da31-690e-47fe-b366-017f2b847a40" testId="92631cff-2a22-e4ed-e85b-2777c9fda760" testName="QTKD.IntegrationTests.PriceListApiTests.Them_PriceItem_don_gia_khong_hop_le_thi_400(unitPrice: 0)" computerName="dev-machine" duration="00:00:00.0167781" startTime="2026-12-10T15:23:49.2597691+07:00" endTime="2026-12-10T15:23:49.2670312+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5dc6da31-690e-47fe-b366-017f2b847a40" />
+    <UnitTestResult executionId="22dade43-bd99-4c4d-92bf-90fc996a5423" testId="4f5b657e-65ac-7393-d5b9-b31e6a185383" testName="QTKD.IntegrationTests.ContractApiTests.Submit_khong_co_quyen_thi_403_va_khong_doi" computerName="dev-machine" duration="00:00:00.0473048" startTime="2026-12-10T15:23:50.2956680+07:00" endTime="2026-12-10T15:23:50.3433748+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22dade43-bd99-4c4d-92bf-90fc996a5423" />
+    <UnitTestResult executionId="f0cf57b2-888b-467c-a91f-28764ef51161" testId="960013d7-4737-f647-5657-4a0504239e0b" testName="QTKD.IntegrationTests.CustomerApiTests.TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu(json: &quot;{\&quot;name\&quot;: null}&quot;)" computerName="dev-machine" duration="00:00:00.0067636" startTime="2026-12-10T15:23:49.4904402+07:00" endTime="2026-12-10T15:23:49.4976204+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0cf57b2-888b-467c-a91f-28764ef51161" />
+    <UnitTestResult executionId="88a7f2c3-ba78-4318-801a-15a65e5fa10c" testId="bda46426-96cf-29c9-ec2a-6ecdddf744e6" testName="QTKD.IntegrationTests.ContractApiTests.TC04_Sua_Contract_PendingApproval_thi_409_CTR01_va_du_lieu_giu_nguyen" computerName="dev-machine" duration="00:00:00.0777142" startTime="2026-12-10T15:23:50.1483107+07:00" endTime="2026-12-10T15:23:50.2263501+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88a7f2c3-ba78-4318-801a-15a65e5fa10c" />
+    <UnitTestResult executionId="31d077f9-3c74-4de2-8660-60748b0985f4" testId="29548d6e-43fd-7636-7eee-d047714f8147" testName="QTKD.IntegrationTests.PriceListApiTests.Tao_PriceList_va_them_PriceItem_thi_lien_ket_dung" computerName="dev-machine" duration="00:00:00.1722972" startTime="2026-12-10T15:23:49.2690850+07:00" endTime="2026-12-10T15:23:49.4412084+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31d077f9-3c74-4de2-8660-60748b0985f4" />
+    <UnitTestResult executionId="6a47ef25-98c4-4cf8-823a-944fac4d9442" testId="aadf3e32-cd1a-64c7-3298-3a8b589cf315" testName="QTKD.IntegrationTests.CustomerApiTests.TC01_Tao_Customer_hop_le_thi_201_va_doc_lai_duoc_tu_DB" computerName="dev-machine" duration="00:00:00.0454091" startTime="2026-12-10T15:23:49.5169582+07:00" endTime="2026-12-10T15:23:49.5628834+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a47ef25-98c4-4cf8-823a-944fac4d9442" />
+    <UnitTestResult executionId="18aef18a-18b1-40da-825e-11a8302224d1" testId="98b57aae-3f36-5526-9326-88bcd735489e" testName="QTKD.IntegrationTests.PriceListApiTests.Them_PriceItem_don_gia_khong_hop_le_thi_400(unitPrice: -5000)" computerName="dev-machine" duration="00:00:00.6236959" startTime="2026-12-10T15:23:48.6418554+07:00" endTime="2026-12-10T15:23:49.2489214+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18aef18a-18b1-40da-825e-11a8302224d1" />
+    <UnitTestResult executionId="e53574a3-138c-4514-8332-5c677f0e8a5a" testId="017a68b2-aaf3-b3d7-dc26-079aaf9b9f9c" testName="QTKD.IntegrationTests.ContractApiTests.TC03_Sua_Contract_Draft_voi_du_lieu_hop_le_thi_200_va_DB_cap_nhat" computerName="dev-machine" duration="00:00:00.0284663" startTime="2026-12-10T15:23:50.4158545+07:00" endTime="2026-12-10T15:23:50.4446283+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e53574a3-138c-4514-8332-5c677f0e8a5a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.Submit_khong_co_quyen_thi_403_va_khong_doi" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="4f5b657e-65ac-7393-d5b9-b31e6a185383">
+      <Execution id="22dade43-bd99-4c4d-92bf-90fc996a5423" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="Submit_khong_co_quyen_thi_403_va_khong_doi" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.Hop_dong_seed_HD_2026_018_doc_duoc_qua_API" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="70ef43e7-21cb-38e3-4835-9f29f1985750">
+      <Execution id="3ab10416-331a-46ee-bde4-3d57b5f5c6c5" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="Hop_dong_seed_HD_2026_018_doc_duoc_qua_API" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.CustomerApiTests.TC01_Tao_Customer_hop_le_thi_201_va_doc_lai_duoc_tu_DB" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="aadf3e32-cd1a-64c7-3298-3a8b589cf315">
+      <Execution id="6a47ef25-98c4-4cf8-823a-944fac4d9442" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.CustomerApiTests" name="TC01_Tao_Customer_hop_le_thi_201_va_doc_lai_duoc_tu_DB" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.PriceListApiTests.Tao_PriceList_va_them_PriceItem_thi_lien_ket_dung" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="29548d6e-43fd-7636-7eee-d047714f8147">
+      <Execution id="31d077f9-3c74-4de2-8660-60748b0985f4" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.PriceListApiTests" name="Tao_PriceList_va_them_PriceItem_thi_lien_ket_dung" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.TC08c_Submit_dong_thoi_cung_IdempotencyKey_deu_nhan_cung_ket_qua" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="78086927-d421-0b5a-a751-4f358cbac37a">
+      <Execution id="f38baad1-03cb-4c80-a352-3223ac624374" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="TC08c_Submit_dong_thoi_cung_IdempotencyKey_deu_nhan_cung_ket_qua" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.CustomerApiTests.TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu(json: &quot;{}&quot;)" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="1cf0b7f7-46a6-78f4-f9ff-405cdc474e2a">
+      <Execution id="12f9bfd8-585c-4dbd-88af-28b3c873d5d3" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.CustomerApiTests" name="TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.TC03_Sua_Contract_Draft_voi_du_lieu_hop_le_thi_200_va_DB_cap_nhat" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="017a68b2-aaf3-b3d7-dc26-079aaf9b9f9c">
+      <Execution id="e53574a3-138c-4514-8332-5c677f0e8a5a" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="TC03_Sua_Contract_Draft_voi_du_lieu_hop_le_thi_200_va_DB_cap_nhat" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.TC08a_Submit_lap_tuan_tu_khong_tao_them_ApprovalRequest" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="72b5269f-7e73-14ad-c992-56a240450369">
+      <Execution id="10dd375f-4c19-4fb0-921c-795c08fd0c21" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="TC08a_Submit_lap_tuan_tu_khong_tao_them_ApprovalRequest" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.TC05_Submit_thieu_dieu_kien_CTR02_thi_400_va_van_Draft" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="b484daf9-f01d-6ff6-d34c-91c7daf67b3d">
+      <Execution id="e550bbac-225b-4e29-9541-db968e61ebef" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="TC05_Submit_thieu_dieu_kien_CTR02_thi_400_va_van_Draft" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.CustomerApiTests.TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu(json: &quot;{\&quot;name\&quot;: \&quot;   \&quot;}&quot;)" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="0a3c05fd-78fe-615c-04d5-04dfef572c93">
+      <Execution id="bc245c17-9d8b-4e24-883b-f64b4b718cd8" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.CustomerApiTests" name="TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.TC06_Submit_hop_le_thi_200_PendingApproval_va_tao_dung_1_ApprovalRequest" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="34d2b6e2-badc-a3ef-a981-eac32749f35b">
+      <Execution id="224f16fa-6139-4ebe-9404-0ed2ed31140b" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="TC06_Submit_hop_le_thi_200_PendingApproval_va_tao_dung_1_ApprovalRequest" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.CustomerApiTests.TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu(json: &quot;{\&quot;name\&quot;: null}&quot;)" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="960013d7-4737-f647-5657-4a0504239e0b">
+      <Execution id="f0cf57b2-888b-467c-a91f-28764ef51161" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.CustomerApiTests" name="TC02_Tao_Customer_thieu_ten_thi_400_co_thong_bao_loi_va_khong_luu" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.PriceListApiTests.Them_PriceItem_don_gia_khong_hop_le_thi_400(unitPrice: 0)" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="92631cff-2a22-e4ed-e85b-2777c9fda760">
+      <Execution id="5dc6da31-690e-47fe-b366-017f2b847a40" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.PriceListApiTests" name="Them_PriceItem_don_gia_khong_hop_le_thi_400" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.PriceListApiTests.Them_PriceItem_don_gia_khong_hop_le_thi_400(unitPrice: -5000)" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="98b57aae-3f36-5526-9326-88bcd735489e">
+      <Execution id="18aef18a-18b1-40da-825e-11a8302224d1" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.PriceListApiTests" name="Them_PriceItem_don_gia_khong_hop_le_thi_400" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.TC08b_Submit_dong_thoi_khong_co_key_chi_1_thanh_cong" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="d686d328-1b13-d8f6-2a0e-29fb5ce0154b">
+      <Execution id="dd822c4b-3493-4604-a012-051f351e680e" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="TC08b_Submit_dong_thoi_khong_co_key_chi_1_thanh_cong" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.TC04_Sua_Contract_PendingApproval_thi_409_CTR01_va_du_lieu_giu_nguyen" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="bda46426-96cf-29c9-ec2a-6ecdddf744e6">
+      <Execution id="88a7f2c3-ba78-4318-801a-15a65e5fa10c" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="TC04_Sua_Contract_PendingApproval_thi_409_CTR01_va_du_lieu_giu_nguyen" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractApiTests.TC07_Chuyen_Draft_thang_Approved_bi_tu_choi" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="5519257e-5e4a-0b33-debb-1c676a71dc02">
+      <Execution id="2731bb04-a0fd-4249-a9f3-7bc4c5a8e565" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractApiTests" name="TC07_Chuyen_Draft_thang_Approved_bi_tu_choi" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.CustomerApiTests.Xem_Customer_khong_ton_tai_thi_404" storage="d:\daihoc\hk1 26-27\phattrienungdunghttthiendai\baitapth02\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="5acdc5c6-ad90-a8da-14aa-d57977beeefd">
+      <Execution id="f9f10207-3692-4772-85ab-d1f579f73799" />
+      <TestMethod codeBase="D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.CustomerApiTests" name="Xem_Customer_khong_ton_tai_thi_404" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="70ef43e7-21cb-38e3-4835-9f29f1985750" executionId="3ab10416-331a-46ee-bde4-3d57b5f5c6c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5acdc5c6-ad90-a8da-14aa-d57977beeefd" executionId="f9f10207-3692-4772-85ab-d1f579f73799" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d686d328-1b13-d8f6-2a0e-29fb5ce0154b" executionId="dd822c4b-3493-4604-a012-051f351e680e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a3c05fd-78fe-615c-04d5-04dfef572c93" executionId="bc245c17-9d8b-4e24-883b-f64b4b718cd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cf0b7f7-46a6-78f4-f9ff-405cdc474e2a" executionId="12f9bfd8-585c-4dbd-88af-28b3c873d5d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5519257e-5e4a-0b33-debb-1c676a71dc02" executionId="2731bb04-a0fd-4249-a9f3-7bc4c5a8e565" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b484daf9-f01d-6ff6-d34c-91c7daf67b3d" executionId="e550bbac-225b-4e29-9541-db968e61ebef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="34d2b6e2-badc-a3ef-a981-eac32749f35b" executionId="224f16fa-6139-4ebe-9404-0ed2ed31140b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="72b5269f-7e73-14ad-c992-56a240450369" executionId="10dd375f-4c19-4fb0-921c-795c08fd0c21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78086927-d421-0b5a-a751-4f358cbac37a" executionId="f38baad1-03cb-4c80-a352-3223ac624374" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92631cff-2a22-e4ed-e85b-2777c9fda760" executionId="5dc6da31-690e-47fe-b366-017f2b847a40" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f5b657e-65ac-7393-d5b9-b31e6a185383" executionId="22dade43-bd99-4c4d-92bf-90fc996a5423" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="960013d7-4737-f647-5657-4a0504239e0b" executionId="f0cf57b2-888b-467c-a91f-28764ef51161" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bda46426-96cf-29c9-ec2a-6ecdddf744e6" executionId="88a7f2c3-ba78-4318-801a-15a65e5fa10c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="29548d6e-43fd-7636-7eee-d047714f8147" executionId="31d077f9-3c74-4de2-8660-60748b0985f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aadf3e32-cd1a-64c7-3298-3a8b589cf315" executionId="6a47ef25-98c4-4cf8-823a-944fac4d9442" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="98b57aae-3f36-5526-9326-88bcd735489e" executionId="18aef18a-18b1-40da-825e-11a8302224d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="017a68b2-aaf3-b3d7-dc26-079aaf9b9f9c" executionId="e53574a3-138c-4514-8332-5c677f0e8a5a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="18" executed="18" passed="18" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.10]   Discovering: QTKD.IntegrationTests&#xD;
+[xUnit.net 00:00:00.16]   Discovered:  QTKD.IntegrationTests&#xD;
+[xUnit.net 00:00:00.19]   Starting:    QTKD.IntegrationTests&#xD;
+[testcontainers.org 00:00:00.18] Connected to Docker:&#xD;
+  Host: npipe://./pipe/docker_engine&#xD;
+  Server Version: 28.5.1&#xD;
+  Kernel Version: 6.6.87.2-microsoft-standard-WSL2&#xD;
+  API Version: 1.51&#xD;
+  Operating System: Docker Desktop&#xD;
+  Total Memory: 7.36 GB&#xD;
+  Labels: &#xD;
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli&#xD;
+[testcontainers.org 00:00:00.45] Docker container 2a31ee22c3f5 created&#xD;
+[testcontainers.org 00:00:00.51] Start Docker container 2a31ee22c3f5&#xD;
+[testcontainers.org 00:00:00.79] Wait for Docker container 2a31ee22c3f5 to complete readiness checks&#xD;
+[testcontainers.org 00:00:01.85] Docker container 2a31ee22c3f5 ready&#xD;
+[testcontainers.org 00:00:02.01] Docker container 26c610a44f89 created&#xD;
+[testcontainers.org 00:00:02.02] Start Docker container 26c610a44f89&#xD;
+[testcontainers.org 00:00:02.29] Wait for Docker container 26c610a44f89 to complete readiness checks&#xD;
+[testcontainers.org 00:00:02.31] Execute "pg_isready --host localhost --dbname qtkd_test --username postgres" at Docker container 26c610a44f89&#xD;
+[testcontainers.org 00:00:03.43] Execute "pg_isready --host localhost --dbname qtkd_test --username postgres" at Docker container 26c610a44f89&#xD;
+[testcontainers.org 00:00:04.54] Execute "pg_isready --host localhost --dbname qtkd_test --username postgres" at Docker container 26c610a44f89&#xD;
+[testcontainers.org 00:00:04.65] Docker container 26c610a44f89 ready&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Testing&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\DaiHoc\HK1 26-27\PhatTrienUngDungHTTTHienDai\BaiTapTH02\src\QTKD.Api&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20402]&#xD;
+      Applying migration '20261127121249_InitialCreate'.&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20402]&#xD;
+      Applying migration '20261203143653_ContractSubmission'.&#xD;
+[testcontainers.org 00:00:07.85] Delete Docker container 26c610a44f89&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:08.56]   Finished:    QTKD.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
