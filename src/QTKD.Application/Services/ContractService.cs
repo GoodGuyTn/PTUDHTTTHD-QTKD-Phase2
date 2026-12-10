@@ -70,7 +70,7 @@ public class ContractService(
         if (documentType.Length is 0 or > 50) errors.Add("DocumentType", "Loại tài liệu là bắt buộc, tối đa 50 ký tự.");
         errors.ThrowIfAny();
 
-        var attachment = contract.AddAttachment(fileName, documentType, clock.GetUtcNow().UtcDateTime);
+        var attachment = contract.AddAttachment(fileName, documentType, UtcNowForDb());
         await unitOfWork.SaveChangesAsync(ct);
         return new AttachmentDto(attachment.Id, attachment.FileName, attachment.DocumentType, attachment.UploadedAt);
     }
@@ -87,34 +87,35 @@ public class ContractService(
 
         // AC05: client gửi lại cùng Idempotency-Key (bấm 2 lần, mạng chập chờn retry)
         // → trả lại đúng kết quả lần đầu, KHÔNG tạo thêm ApprovalRequest.
-        if (idempotencyKey is not null)
-        {
-            var previous = await contracts.GetApprovalByIdempotencyKeyAsync(idempotencyKey, ct);
-            if (previous is not null)
-            {
-                await FindAsync(id, ct);   // hợp đồng không tồn tại → 404 như bình thường
-                if (previous.ContractId != id)
-                    throw new ConflictException("Idempotency-Key này đã được dùng cho một hợp đồng khác.");
-
-                // Trả lại đúng kết quả của lần submit đầu tiên (lúc đó hợp đồng vừa sang PendingApproval).
-                return new SubmitContractResponse(id, nameof(ContractStatus.PendingApproval), previous.Id, previous.SubmittedAt);
-            }
-        }
+        if (idempotencyKey is not null && await TryReplayAsync(id, idempotencyKey, ct) is { } replay)
+            return replay;
 
         var contract = await FindAsync(id, ct);
-        var now = clock.GetUtcNow();
-
-        // Domain kiểm: Draft (AC02 → 409), CTR-02 (AC03 → 400), rồi mới đổi PendingApproval (AC04, CTR-03).
+        var now = UtcNowForDb();
         // "Hôm nay" theo múi giờ của TimeProvider (không phụ thuộc múi giờ máy chạy).
         var today = DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
-        var approval = contract.Submit(today, now.UtcDateTime,
-            request.Comment?.Trim(), idempotencyKey);
 
-        // Lưu Contract + ApprovalRequest trong một transaction. Nếu có request submit khác chen vào
-        // cùng lúc thì concurrency token (xmin) / unique index sẽ chặn → ConflictException (409).
-        await unitOfWork.SaveChangesAsync(ct);
+        try
+        {
+            // Domain kiểm: Draft (AC02 → 409), CTR-02 (AC03 → 400), rồi mới đổi PendingApproval (AC04, CTR-03).
+            var approval = contract.Submit(today, now, request.Comment?.Trim(), idempotencyKey);
 
-        return new SubmitContractResponse(contract.Id, contract.Status.ToString(), approval.Id, approval.SubmittedAt);
+            // Lưu Contract + ApprovalRequest trong một transaction. Nếu có request submit khác chen vào
+            // cùng lúc thì concurrency token (xmin) / unique index sẽ chặn → ConflictException (409).
+            await unitOfWork.SaveChangesAsync(ct);
+
+            return new SubmitContractResponse(contract.Id, contract.Status.ToString(), approval.Id, approval.SubmittedAt);
+        }
+        catch (Exception ex) when (idempotencyKey is not null
+            && ex is ConflictException or BusinessRuleException { RuleCode: "US03-AC02" })
+        {
+            // Lỗi tìm thấy ở tuần 07 (TC08c): nhiều request CÙNG key đến đồng thời, request thua cuộc đua
+            // bị 409 thay vì nhận lại kết quả. Request thắng đã lưu ApprovalRequest với key này
+            // → tra lại theo key và trả đúng kết quả đó. Không tìm thấy thì giữ nguyên lỗi 409.
+            var raced = await TryReplayAsync(id, idempotencyKey, ct);
+            if (raced is null) throw;
+            return raced;
+        }
     }
 
     public async Task<ContractDto> ApproveAsync(int id, ApproveContractRequest request, string? actorRole,
@@ -123,7 +124,7 @@ public class ContractService(
         EnsureRole(actorRole, ActorRoles.Approver, "duyệt hợp đồng");
 
         var contract = await FindAsync(id, ct);
-        contract.Approve(clock.GetUtcNow().UtcDateTime, request.Comment?.Trim());   // CTR-03
+        contract.Approve(UtcNowForDb(), request.Comment?.Trim());   // CTR-03
         await unitOfWork.SaveChangesAsync(ct);
         return contract.ToDto();
     }
@@ -133,6 +134,36 @@ public class ContractService(
     private async Task<Contract> FindAsync(int id, CancellationToken ct)
         => await contracts.GetByIdAsync(id, ct)
            ?? throw new NotFoundException($"Không tìm thấy hợp đồng có Id = {id}.");
+
+    /// <summary>
+    /// Kết quả của lần submit đã thực hiện với Idempotency-Key này, hoặc null nếu key chưa dùng.
+    /// Key đã dùng cho hợp đồng khác → 409 (hoặc 404 nếu hợp đồng {id} không tồn tại).
+    /// </summary>
+    private async Task<SubmitContractResponse?> TryReplayAsync(int id, string idempotencyKey, CancellationToken ct)
+    {
+        var previous = await contracts.GetApprovalByIdempotencyKeyAsync(idempotencyKey, ct);
+        if (previous is null) return null;
+
+        if (previous.ContractId != id)
+        {
+            await FindAsync(id, ct);
+            throw new ConflictException("Idempotency-Key này đã được dùng cho một hợp đồng khác.");
+        }
+
+        // Trả lại đúng kết quả của lần submit đầu tiên (lúc đó hợp đồng vừa sang PendingApproval).
+        return new SubmitContractResponse(id, nameof(ContractStatus.PendingApproval), previous.Id, previous.SubmittedAt);
+    }
+
+    /// <summary>
+    /// Thời điểm hiện tại (UTC) làm tròn xuống micro giây — độ chính xác của kiểu timestamp PostgreSQL.
+    /// Lỗi tìm thấy ở tuần 07 (TC08a): .NET giữ 7 chữ số thập phân (100 ns), DB chỉ lưu 6, nên giá trị
+    /// trả về ngay lúc submit khác giá trị đọc lại từ DB khi gửi lại cùng Idempotency-Key.
+    /// </summary>
+    private DateTime UtcNowForDb()
+    {
+        var ticks = clock.GetUtcNow().UtcTicks;
+        return new DateTime(ticks - ticks % 10, DateTimeKind.Utc);   // 1 micro giây = 10 ticks
+    }
 
     private static void EnsureRole(string? actorRole, string requiredRole, string action)
     {
