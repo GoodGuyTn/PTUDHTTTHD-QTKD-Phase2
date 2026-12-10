@@ -149,6 +149,6 @@ Sau đó:
 
 1. Sửa `POSTGRES_PASSWORD` trong `.env`, rồi chạy `docker compose up -d`.
 2. Đặt chuỗi kết nối bằng `dotnet user-secrets`.
-3. Chạy `dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api`.
+3. Chạy `dotnet build`, rồi `dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api`.
 4. Chạy `dotnet run --project src/QTKD.Api --launch-profile http`.
 5. Chạy `dotnet test`.

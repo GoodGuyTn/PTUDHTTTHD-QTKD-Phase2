@@ -65,7 +65,13 @@ PostgreSQL chạy ở cổng **5433** (tránh trùng Postgres khác ở 5432). A
 
 ## 2. Chạy migration
 
-Migration nằm trong `src/QTKD.Infrastructure/Persistence/Migrations`. Lệnh sau tạo bảng **và** nạp dữ liệu mẫu:
+Migration nằm trong `src/QTKD.Infrastructure/Persistence/Migrations`. Với bản vừa clone, cần build một lần trước (để tải package NuGet), nếu không `dotnet ef` báo lỗi `NETSDK1004: Assets file ... not found`:
+
+```powershell
+dotnet build
+```
+
+Lệnh sau tạo bảng **và** nạp dữ liệu mẫu:
 
 ```powershell
 dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api
@@ -199,7 +205,7 @@ Bảng TC01–TC08, lỗi đã tìm thấy và cách sửa, lỗi còn tồn t�
 1. `git clone` repo rồi `cd` vào thư mục.
 2. Copy `.env.example` thành `.env`, đổi `POSTGRES_PASSWORD`; chạy `docker compose up -d`.
 3. `dotnet user-secrets set "ConnectionStrings:QtkdDb" "Host=localhost;Port=5433;Database=qtkd;Username=qtkd;Password=<mật khẩu trong .env>" --project src/QTKD.Api`
-4. `dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api`
+4. `dotnet build`, rồi `dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api`
 5. `dotnet run --project src/QTKD.Api --launch-profile http` → mở http://localhost:5080
 6. Ở cửa sổ khác: `dotnet test` (và `./docs/demo-week06.ps1` để chạy luồng demo).
 
