@@ -5,4 +5,8 @@
     <Project Path="src/QTKD.Domain/QTKD.Domain.csproj" />
     <Project Path="src/QTKD.Infrastructure/QTKD.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QTKD.IntegrationTests/QTKD.IntegrationTests.csproj" />
+    <Project Path="tests/QTKD.UnitTests/QTKD.UnitTests.csproj" />
+  </Folder>
 </Solution>
