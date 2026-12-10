@@ -5,10 +5,10 @@ Backend quản lý **Khách hàng – Hợp đồng – Bảng giá** cho Công 
 | Tuần | Nội dung | Trạng thái |
 |---|---|---|
 | 05 | Solution phân lớp, entity, `QtkdDbContext`, migration, seed, `GET /api/customers`, `GET /api/contracts/{id}` | ✅ |
-| 06 | CRUD Customer/Contract/PriceList, `POST /api/contracts/{id}/submit` (US03, CTR-01..03) | ⏳ |
-| 07 | xUnit: unit test + integration test (TC01–TC08) | ⏳ |
+| 06 | CRUD Customer/Contract/PriceList, `POST /api/contracts/{id}/submit` (US03, CTR-01..03) | ✅ |
+| 07 | xUnit: unit test + integration test (TC01–TC08), sửa lỗi tìm thấy | ✅ |
 
-**Công nghệ:** .NET 10 · ASP.NET Core Web API · EF Core 10 · PostgreSQL 16 (Docker) · Swagger.
+**Công nghệ:** .NET 10 · ASP.NET Core Web API · EF Core 10 · PostgreSQL 16 (Docker) · Swagger · xUnit + Testcontainers.
 
 ## Cấu trúc thư mục
 
@@ -19,7 +19,9 @@ BaiTapTH02/
 │   ├── QTKD.Application/     # Service nghiệp vụ, DTO, interface Repository, exception
 │   ├── QTKD.Infrastructure/  # QtkdDbContext, cấu hình EF, seed, migration, Repository
 │   └── QTKD.Api/             # Controller, middleware lỗi, Program.cs (composition root)
-├── tests/                    # (tuần 07)
+├── tests/
+│   ├── QTKD.UnitTests/        # Unit test CTR-01..03 + Service (không cần DB)
+│   └── QTKD.IntegrationTests/ # Gọi API thật + PostgreSQL test riêng (Testcontainers)
 ├── docs/                     # Sơ đồ thành phần, ảnh minh chứng
 ├── docker-compose.yml        # PostgreSQL + Adminer
 ├── .env.example              # Mẫu biến môi trường (copy thành .env)
@@ -171,6 +173,35 @@ Chạy nhanh luồng demo tuần 06 (PowerShell, API đang chạy):
 ```powershell
 'SELECT * FROM "Contracts";' | docker exec -i qtkd-postgres psql -U qtkd -d qtkd
 ```
+
+## 6. Chạy test (tuần 07)
+
+Cần Docker Desktop đang chạy. Integration test **tự tạo một container PostgreSQL riêng** (`postgres:16-alpine`) rồi xoá khi xong, nên không đụng database dev và không cần `.env` hay user-secrets.
+
+```powershell
+dotnet test
+```
+
+Kết quả mong đợi: `QTKD.UnitTests` 47/47 Passed, `QTKD.IntegrationTests` 18/18 Passed. Chạy riêng từng loại:
+
+```powershell
+dotnet test tests/QTKD.UnitTests
+```
+
+```powershell
+dotnet test tests/QTKD.IntegrationTests
+```
+
+Bảng TC01–TC08, lỗi đã tìm thấy và cách sửa, lỗi còn tồn tại: **[docs/week07.md](docs/week07.md)**.
+
+## 7. Chạy lại từ đầu trên máy mới
+
+1. `git clone` repo rồi `cd` vào thư mục.
+2. Copy `.env.example` thành `.env`, đổi `POSTGRES_PASSWORD`; chạy `docker compose up -d`.
+3. `dotnet user-secrets set "ConnectionStrings:QtkdDb" "Host=localhost;Port=5433;Database=qtkd;Username=qtkd;Password=<mật khẩu trong .env>" --project src/QTKD.Api`
+4. `dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api`
+5. `dotnet run --project src/QTKD.Api --launch-profile http` → mở http://localhost:5080
+6. Ở cửa sổ khác: `dotnet test` (và `./docs/demo-week06.ps1` để chạy luồng demo).
 
 ## Ảnh minh chứng
 

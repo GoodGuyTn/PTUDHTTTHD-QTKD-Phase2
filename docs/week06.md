@@ -19,7 +19,7 @@ Chạy lại toàn bộ luồng demo: `./docs/demo-week06.ps1`.
 | Điều kiện (CTR-02) | Khách hàng tồn tại và `Active`; `EndDate ≥ StartDate` và hợp đồng chưa hết hạn (`EndDate ≥ hôm nay`); có `ServiceTerms`; có ≥ 1 tệp đính kèm |
 | Từ chối | Không có quyền → **403** (AC01) · Không phải `Draft` → **409** (AC02) · Thiếu điều kiện CTR-02 → **400** kèm **toàn bộ** điều kiện chưa đạt (AC03) · Không tồn tại → **404** |
 | Khi bị từ chối | Không thay đổi gì: Contract giữ nguyên trạng thái, không tạo ApprovalRequest. Lý do: mọi kiểm tra chạy trước `SaveChanges`. |
-| Gửi lặp (AC05) | Gửi lại tuần tự cùng `Idempotency-Key` → trả lại đúng kết quả lần đầu (cùng `approvalId`). Không có key → 409. Hai request đồng thời → 1 thành công, các request còn lại nhận 409. |
+| Gửi lặp (AC05) | Gửi lại tuần tự cùng `Idempotency-Key` → trả lại đúng kết quả lần đầu (cùng `approvalId`). Không có key → 409. Hai request đồng thời không có key → 1 thành công, các request còn lại nhận 409; cùng key → tất cả nhận cùng kết quả (sửa ở tuần 07). |
 
 ## 2. Đối chiếu US03 / CTR-01..03 với code
 
@@ -32,7 +32,7 @@ Chạy lại toàn bộ luồng demo: `./docs/demo-week06.ps1`.
 | US03-AC02 | Sai trạng thái → 409 | `Contract.Submit()`: `Status != Draft` → `BusinessRuleException("US03-AC02")` | Submit lần 2 không có key → 409 |
 | US03-AC03 | CTR-02 không đạt → 400 + danh sách điều kiện | `ValidationException.Errors` → `ValidationProblemDetails` ([ExceptionMiddleware.cs](../src/QTKD.Api/Middleware/ExceptionMiddleware.cs)) | Xem mẫu 400 bên dưới |
 | US03-AC04 | Hợp lệ → tạo approval + PendingApproval | `Contract.Submit()` tạo `ApprovalRequest` rồi `UnitOfWork.SaveChangesAsync()` lưu cả hai trong 1 transaction | 200 `{ contractId, status, approvalId }` |
-| US03-AC05 | Lặp/đồng thời không tạo nhiều approval | `ContractService.SubmitAsync` tra `Idempotency-Key`. Concurrency token `xmin` trên Contract. Partial unique index `UX_ApprovalRequests_Contract_Pending`. Unique `IdempotencyKey`. | Thử thủ công bằng curl: 5 request submit song song → `200 409 409 409 409`, DB chỉ có 1 ApprovalRequest (tuần 07 sẽ viết thành integration test) |
+| US03-AC05 | Lặp/đồng thời không tạo nhiều approval | `ContractService.SubmitAsync` tra `Idempotency-Key`. Concurrency token `xmin` trên Contract. Partial unique index `UX_ApprovalRequests_Contract_Pending`. Unique `IdempotencyKey`. | Thử thủ công bằng curl: 5 request submit song song → `200 409 409 409 409`, DB chỉ có 1 ApprovalRequest (tuần 07: integration test `TC08b`, `TC08c`) |
 
 Kiểm tra dữ liệu Customer / Contract / Pricing (trước khi lưu):
 
@@ -66,7 +66,7 @@ Phase 1 chưa chốt danh sách tệp/nội dung bắt buộc và người đư�
   - Chưa có thông báo và ký điện tử.
   - Phân quyền chỉ là header.
   - Tệp đính kèm chỉ là metadata.
-  - Idempotency-Key không hết hạn. Hai request **đồng thời** cùng key: 1 thành công, request kia nhận 409 (không tạo trùng) thay vì nhận lại kết quả.
+  - Idempotency-Key không hết hạn. *(Lỗi "hai request đồng thời cùng key nhận 409" đã được sửa ở tuần 07 — xem [week07.md](week07.md).)*
   - Thêm tệp đính kèm không cập nhật dòng Contracts nên không được `xmin` bảo vệ. Nếu thêm tệp đúng lúc hợp đồng đang được submit thì tệp vẫn có thể được ghi sau khi submit.
   - Gửi lại cùng key nhưng body khác vẫn nhận kết quả cũ, không báo lỗi.
 
