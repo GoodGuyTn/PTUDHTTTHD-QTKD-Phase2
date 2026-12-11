@@ -38,22 +38,27 @@ Sơ đồ thành phần và luồng phụ thuộc: [docs/architecture.md](docs/a
 
 ## 1. Cấu hình cơ sở dữ liệu
 
-Mật khẩu **không** được lưu trong mã nguồn. Có hai chỗ cần mật khẩu, cả hai đều nằm ngoài Git:
-
-**a) Mật khẩu cho container PostgreSQL** — file `.env` (đã nằm trong `.gitignore`):
+Mật khẩu **không** được lưu trong mã nguồn. Chỉ cần **một** file `.env` ở thư mục gốc (đã nằm trong `.gitignore`):
 
 ```powershell
 Copy-Item .env.example .env
 # Mở .env và đổi POSTGRES_PASSWORD
 ```
 
-**b) Chuỗi kết nối cho API** — lưu bằng [user-secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets) (lưu trong hồ sơ người dùng Windows, không nằm trong thư mục dự án):
+File này được dùng cho cả hai việc:
+
+- **Docker Compose** đọc `.env` để tạo container PostgreSQL với mật khẩu đó.
+- **API** (khi chạy ở môi trường Development, gồm cả `dotnet run` và `dotnet ef`) tự ghép chuỗi kết nối từ các giá trị `POSTGRES_*` trong `.env`, nếu chưa có chuỗi kết nối nào khác. Code ở [Program.cs](src/QTKD.Api/Program.cs) và [DotEnvConnectionString.cs](src/QTKD.Api/Configuration/DotEnvConnectionString.cs).
+
+Muốn trỏ API sang database khác thì đặt `ConnectionStrings:QtkdDb` bằng một trong hai cách dưới. Cả hai đều được ưu tiên hơn `.env`:
+
+- [user-secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets):
 
 ```powershell
-dotnet user-secrets set "ConnectionStrings:QtkdDb" "Host=localhost;Port=5433;Database=qtkd;Username=qtkd;Password=<mật khẩu trong .env>" --project src/QTKD.Api
+dotnet user-secrets set "ConnectionStrings:QtkdDb" "Host=...;Port=...;Database=...;Username=...;Password=..." --project src/QTKD.Api
 ```
 
-Cách khác (ví dụ trên máy CI): đặt biến môi trường `ConnectionStrings__QtkdDb` với cùng giá trị.
+- biến môi trường `ConnectionStrings__QtkdDb`, ví dụ trên máy CI hoặc production.
 
 Khởi động PostgreSQL và Adminer:
 
@@ -188,7 +193,7 @@ Cần Docker Desktop đang chạy. Integration test **tự tạo một container
 dotnet test
 ```
 
-Kết quả mong đợi: `QTKD.UnitTests` 47/47 Passed, `QTKD.IntegrationTests` 18/18 Passed. Chạy riêng từng loại:
+Kết quả mong đợi: `QTKD.UnitTests` 47/47 Passed, `QTKD.IntegrationTests` 22/22 Passed. Chạy riêng từng loại:
 
 ```powershell
 dotnet test tests/QTKD.UnitTests
@@ -203,11 +208,10 @@ Bảng TC01–TC08, lỗi đã tìm thấy và cách sửa, lỗi còn tồn t�
 ## 7. Chạy lại từ đầu trên máy mới
 
 1. `git clone` repo rồi `cd` vào thư mục.
-2. Copy `.env.example` thành `.env`, đổi `POSTGRES_PASSWORD`; chạy `docker compose up -d`.
-3. `dotnet user-secrets set "ConnectionStrings:QtkdDb" "Host=localhost;Port=5433;Database=qtkd;Username=qtkd;Password=<mật khẩu trong .env>" --project src/QTKD.Api`
-4. `dotnet build`, rồi `dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api`
-5. `dotnet run --project src/QTKD.Api --launch-profile http` → mở http://localhost:5080
-6. Ở cửa sổ khác: `dotnet test` (và `./docs/demo-week06.ps1` để chạy luồng demo).
+2. Copy `.env.example` thành `.env`, đổi `POSTGRES_PASSWORD`; chạy `docker compose up -d`. API tự lấy chuỗi kết nối từ `.env`, không cần cấu hình thêm.
+3. `dotnet build`, rồi `dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api`
+4. `dotnet run --project src/QTKD.Api --launch-profile http` → mở http://localhost:5080. Ở cửa sổ khác có thể chạy `./docs/demo-week06.ps1` để chạy luồng demo.
+5. Dừng API (`Ctrl` + `C`), rồi chạy `dotnet test`.
 
 ## Ảnh minh chứng
 

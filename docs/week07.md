@@ -52,7 +52,7 @@ Ngoài TC01–TC08 còn có các test bổ sung:
   - Thua cuộc đua cùng key → nhận kết quả của request thắng; không có key → vẫn 409 (lỗi 2). Test này không phụ thuộc thời điểm chạy.
   - Key đã dùng cho hợp đồng khác → 409; hợp đồng không tồn tại → 404.
 
-**Kết quả cuối**: `QTKD.UnitTests` 47/47 Passed, `QTKD.IntegrationTests` 18/18 Passed. Xem:
+**Kết quả cuối**: `QTKD.UnitTests` 47/47 Passed, `QTKD.IntegrationTests` 22/22 Passed. Trong đó có 4 test cho phần API tự đọc `.env`, thêm sau khi viết báo cáo; xem `DotEnvConnectionStringTests`. Xem:
 
 - [test-results/week07_unit_tests.trx](test-results/week07_unit_tests.trx)
 - [test-results/week07_integration_tests.trx](test-results/week07_integration_tests.trx)
@@ -148,7 +148,7 @@ cd PTUDHTTTHD-QTKD-Phase2; Copy-Item .env.example .env
 Sau đó:
 
 1. Sửa `POSTGRES_PASSWORD` trong `.env`, rồi chạy `docker compose up -d`.
-2. Đặt chuỗi kết nối bằng `dotnet user-secrets`.
+2. Không cần đặt chuỗi kết nối riêng: API tự đọc `.env`.
 3. Chạy `dotnet build`, rồi `dotnet ef database update --project src/QTKD.Infrastructure --startup-project src/QTKD.Api`.
 4. Chạy `dotnet run --project src/QTKD.Api --launch-profile http`.
-5. Chạy `dotnet test`.
+5. Dừng API, rồi chạy `dotnet test`.
