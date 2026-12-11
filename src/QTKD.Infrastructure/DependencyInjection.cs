@@ -12,13 +12,13 @@ public static class DependencyInjection
     /// <summary>
     /// Đăng ký DbContext (PostgreSQL) và các repository.
     /// Chuỗi kết nối "ConnectionStrings:QtkdDb" KHÔNG nằm trong appsettings.json;
-    /// lấy từ user-secrets hoặc biến môi trường ConnectionStrings__QtkdDb (xem README).
+    /// lấy từ file .env ở thư mục gốc (máy dev, xem Program.cs), user-secrets hoặc biến môi trường ConnectionStrings__QtkdDb (xem README).
     /// </summary>
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("QtkdDb")
             ?? throw new InvalidOperationException(
-                "Thiếu chuỗi kết nối 'ConnectionStrings:QtkdDb'. Cấu hình bằng dotnet user-secrets hoặc biến môi trường (xem README).");
+                "Thiếu chuỗi kết nối 'ConnectionStrings:QtkdDb'. Tạo file .env từ .env.example ở thư mục gốc, hoặc cấu hình bằng dotnet user-secrets / biến môi trường (xem README).");
 
         services.AddDbContext<QtkdDbContext>(options => options.UseNpgsql(connectionString));
 

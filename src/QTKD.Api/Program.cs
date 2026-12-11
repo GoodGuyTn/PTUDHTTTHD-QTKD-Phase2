@@ -1,8 +1,18 @@
+using QTKD.Api.Configuration;
 using QTKD.Api.Middleware;
 using QTKD.Application;
 using QTKD.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// 0. Máy dev: nếu chưa cấu hình chuỗi kết nối (user-secrets / biến môi trường / tham số),
+//    tự ghép từ file .env ở thư mục gốc — cùng file docker compose dùng → mật khẩu chỉ khai báo một lần.
+if (builder.Environment.IsDevelopment() && string.IsNullOrEmpty(builder.Configuration.GetConnectionString("QtkdDb"))
+    && DotEnvConnectionString.FindDotEnv(builder.Environment.ContentRootPath) is { } envFile
+    && DotEnvConnectionString.Build(DotEnvConnectionString.Parse(File.ReadAllLines(envFile))) is { } connectionString)
+{
+    builder.Configuration["ConnectionStrings:QtkdDb"] = connectionString;
+}
 
 // 1. Controllers + Swagger (tài liệu API, thử endpoint ngay trên trình duyệt)
 builder.Services.AddControllers();
